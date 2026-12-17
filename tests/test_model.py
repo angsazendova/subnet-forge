@@ -1,5 +1,6 @@
 import csv
 import json
+from pathlib import Path
 
 import pytest
 
@@ -49,3 +50,17 @@ def test_replay_known_rows():
     })
     assert report["experiments"][0]["rounds"][0]["block"] == 333
     assert report["experiments"][0]["copier_to_honest"] == 0
+
+
+def test_committed_localnet_capture_replays_nonempty_observations():
+    path = Path(__file__).resolve().parents[1] / "web/fixtures/localnet.json"
+    capture = json.loads(path.read_text())
+    snapshots = capture["snapshots"]
+    assert len(snapshots) == 3
+    assert sorted({s["block"] for s in snapshots}) == [s["block"] for s in snapshots]
+    assert all(len(s["weights"]) == 3 and len(s["metagraph"]["neuron_uids"]) == 6 for s in snapshots)
+    honest, _, copier = capture["validator_roles"]
+    assert snapshots[0]["weights"][copier] == snapshots[0]["weights"][honest]
+    assert snapshots[1]["weights"][copier] == snapshots[0]["weights"][honest]
+    assert snapshots[2]["weights"][copier] == snapshots[1]["weights"][honest]
+    assert replay(capture)["experiments"] == capture["experiments"]

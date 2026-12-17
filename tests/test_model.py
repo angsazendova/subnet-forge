@@ -1,0 +1,51 @@
+import csv
+import json
+
+import pytest
+
+from subnet_forge.cli import main
+from subnet_forge.model import Config, epoch, simulate
+from subnet_forge.replay import replay
+
+
+def test_epoch_clips_outlier_and_normalizes_rewards():
+    emission, dividends, bonds = epoch([[1, 0], [1, 0], [0, 1]], [1, 1, 1], [[0, 0]] * 3)
+    assert emission == [1, 0]
+    assert dividends == [0.5, 0.5, 0]
+    assert bonds == [[0.5, 0], [0.5, 0], [0, 0]]
+
+
+def test_stale_copying_and_bond_penalty_measured():
+    cfg = Config()
+    base = simulate(cfg, "none")
+    delayed = simulate(cfg, "commit-reveal")
+    penalty = simulate(cfg, "bond-penalty")
+    assert base == simulate(cfg, "none")
+    assert len(base["rounds"]) == cfg.tempos
+    assert 0 < delayed["copier_to_honest"] < base["copier_to_honest"]
+    assert 0 < penalty["copier_to_honest"] < base["copier_to_honest"]
+
+
+def test_invalid_config():
+    with pytest.raises(ValueError, match="qualities"):
+        Config(qualities=(0.0, 0.0))
+
+
+def test_cli_exports(tmp_path):
+    raw, table = tmp_path / "out.json", tmp_path / "out.csv"
+    assert main(["benchmark", "--tempos", "3", "--json", str(raw), "--csv", str(table)]) == 0
+    report = json.loads(raw.read_text())
+    assert [r["mechanism"] for r in report["experiments"]] == ["none", "commit-reveal", "bond-penalty"]
+    with table.open() as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 3 * 3 * 11
+
+
+def test_replay_known_rows():
+    report = replay({
+        "miner_uids": [1, 2],
+        "validator_roles": {"3": "honest", "4": "honest", "5": "copier"},
+        "snapshots": [{"block": 333, "weights": {"3": {"1": 1}, "4": {"1": 1}, "5": {"2": 1}}}],
+    })
+    assert report["experiments"][0]["rounds"][0]["block"] == 333
+    assert report["experiments"][0]["copier_to_honest"] == 0

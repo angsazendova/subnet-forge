@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subnet-forge"
+version = "0.1.0"
+description = "Reproducible Bittensor validator incentive experiments"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[project.optional-dependencies]
+chain = ["bittensor==11.3.14"]
+test = ["pytest>=8,<9"]
+
+[project.scripts]
+subnet-forge = "subnet_forge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

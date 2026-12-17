@@ -1,0 +1,334 @@
+{
+  "netuid": 2,
+  "genesis_hash": "0x60dfb36879de4df89fa38213197aef44360b5e33acc76af75268245cb5d04f45",
+  "image_digest": "sha256:0245f346bbfa60a594a9e550493e70bb8583f134834ed9837491487e3fff5382",
+  "miner_uids": [
+    3,
+    4,
+    5
+  ],
+  "validator_roles": {
+    "0": "honest",
+    "1": "honest",
+    "2": "copier"
+  },
+  "snapshots": [
+    {
+      "block": 56,
+      "block_hash": "0xbfab843500241498b6e18586c7abd234607898565895a8efbb2f04f28ecf7c6f",
+      "metagraph": {
+        "netuid": 2,
+        "neuron_uids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "permitted_uids": [
+          0,
+          1,
+          2
+        ]
+      },
+      "weights": {
+        "0": {
+          "3": 0.6329743564978026,
+          "4": 0.28975708697541896,
+          "5": 0.07726855652677839
+        },
+        "1": {
+          "3": 0.5823521571066779,
+          "4": 0.32878659972453017,
+          "5": 0.08886124316879193
+        },
+        "2": {
+          "3": 0.6329743564978026,
+          "4": 0.28975708697541896,
+          "5": 0.07726855652677839
+        }
+      }
+    },
+    {
+      "block": 74,
+      "block_hash": "0xe9b421d130f8f0997823b75d932e53fbc0d54910bc963e446f34a2ae96da4437",
+      "metagraph": {
+        "netuid": 2,
+        "neuron_uids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "permitted_uids": [
+          0,
+          1,
+          2
+        ]
+      },
+      "weights": {
+        "0": {
+          "3": 0.11479408810446262,
+          "4": 0.6269192136604965,
+          "5": 0.2582866982350409
+        },
+        "1": {
+          "3": 0.14092570572951071,
+          "4": 0.5772228828114678,
+          "5": 0.28185141145902143
+        },
+        "2": {
+          "3": 0.6329743564978026,
+          "4": 0.28975708697541896,
+          "5": 0.07726855652677839
+        }
+      }
+    },
+    {
+      "block": 95,
+      "block_hash": "0xe693d2e32c43e72e230838d5dc9526b01cb82f0a42d125536ff8b3a7534190f3",
+      "metagraph": {
+        "netuid": 2,
+        "neuron_uids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "permitted_uids": [
+          0,
+          1,
+          2
+        ]
+      },
+      "weights": {
+        "0": {
+          "3": 0.23637169448958487,
+          "4": 0.11818584724479243,
+          "5": 0.6454424582656227
+        },
+        "1": {
+          "3": 0.18712759147092137,
+          "4": 0.16742995026345595,
+          "5": 0.6454424582656227
+        },
+        "2": {
+          "3": 0.11479408810446262,
+          "4": 0.6269192136604965,
+          "5": 0.2582866982350409
+        }
+      }
+    }
+  ],
+  "extrinsics": [
+    {
+      "action": "register subnet",
+      "extrinsic_id": "2-0003",
+      "block_hash": "0x86131531d2fbf4cc077e3339b69d48276b013e409f5320010f2b221f47ab322f"
+    },
+    {
+      "action": "configure local subnet",
+      "extrinsic_id": "10-0002",
+      "block_hash": "0x74f0ffd88e92640799966713f03e875ff315edd9fbf33b49517dcf1ecaebf509"
+    },
+    {
+      "action": "activate subnet",
+      "extrinsic_id": "18-0002",
+      "block_hash": "0xe692215f1b85a5ece91fe154b49d4cec908c72b311efa5e7a23b95605a14ffeb"
+    },
+    {
+      "action": "register participants",
+      "extrinsic_id": "23-0002",
+      "block_hash": "0x56219f7fe3dc9afca9be677b110f22607a35fa3d9fe20e26ab9be57e6aa14b15"
+    },
+    {
+      "action": "fund and stake local validators",
+      "extrinsic_id": "31-0002",
+      "block_hash": "0x44b987db20186f40310cb60b401f19478345b45cdd15be82723cae137ca024b4"
+    },
+    {
+      "action": "set weights for UID 0",
+      "extrinsic_id": "36-0003",
+      "block_hash": "0x168dddee4cd865635f74b77801c7642be6d6455294ba411c50104e92b5f7f896"
+    },
+    {
+      "action": "set weights for UID 1",
+      "extrinsic_id": "44-0002",
+      "block_hash": "0x6175ad9b45a7a337ed6be0cb5d14b027f6ca411474cef1a6b03bdf2c566e84bf"
+    },
+    {
+      "action": "set weights for UID 2",
+      "extrinsic_id": "49-0002",
+      "block_hash": "0x185f9ac3c7066dc23444cc3a354d5f31f0a41dbbe174ccda5a4df8c9461379bd"
+    },
+    {
+      "action": "set weights for UID 0",
+      "extrinsic_id": "57-0002",
+      "block_hash": "0x02827e6961de57a3b6c189b163413dac2c4b46720834b63b634884bfb4e46619"
+    },
+    {
+      "action": "set weights for UID 1",
+      "extrinsic_id": "62-0002",
+      "block_hash": "0x3ff1a18c26f150a1d0b5c3832202c5508871e86dc5a8867788e0813ee8c0f766"
+    },
+    {
+      "action": "set weights for UID 2",
+      "extrinsic_id": "70-0002",
+      "block_hash": "0x70e0b6cdaf80fdcac3f9f3554a839bf8d45d9aa47a6fb30fa92e3869e40d1763"
+    },
+    {
+      "action": "set weights for UID 0",
+      "extrinsic_id": "75-0003",
+      "block_hash": "0x26035365487a539bfa883ec6593daaeb8ca67065cb9f9e941737bedb3061c751"
+    },
+    {
+      "action": "set weights for UID 1",
+      "extrinsic_id": "83-0002",
+      "block_hash": "0x95f14627fd504a3a6c246c5c8361d462ecc97209ec1f06abfdc0f5e516ef1286"
+    },
+    {
+      "action": "set weights for UID 2",
+      "extrinsic_id": "88-0002",
+      "block_hash": "0x10dc2b702aaa047f17f7ecbfc8a4492a8087f31dd9f6e014a776376bc25de22f"
+    }
+  ],
+  "schema_version": 1,
+  "source": "localnet-replay",
+  "experiments": [
+    {
+      "mechanism": "none",
+      "rounds": [
+        {
+          "tempo": 1,
+          "block": 56,
+          "miner_emissions": [
+            0.6266748429857703,
+            0.29473038711649724,
+            0.07859476989773259
+          ],
+          "honest_dividends": [
+            0.33905456255673927,
+            0.3218908748865214
+          ],
+          "copier_dividends": [
+            0.33905456255673927
+          ],
+          "honest_mean_dividend": 0.3304727187216303,
+          "copier_mean_dividend": 0.33905456255673927,
+          "copier_to_honest": 1.0259683881571409
+        },
+        {
+          "tempo": 2,
+          "block": 74,
+          "miner_emissions": [
+            0.16291414917250832,
+            0.5931772306064275,
+            0.24390862022106433
+          ],
+          "honest_dividends": [
+            0.34869501623492233,
+            0.34803179376632937
+          ],
+          "copier_dividends": [
+            0.3032731899987483
+          ],
+          "honest_mean_dividend": 0.34836340500062585,
+          "copier_mean_dividend": 0.3032731899987483,
+          "copier_to_honest": 0.8705655807853969
+        },
+        {
+          "tempo": 3,
+          "block": 95,
+          "miner_emissions": [
+            0.1963054714632004,
+            0.18185357667633,
+            0.6218409518604696
+          ],
+          "honest_dividends": [
+            0.3589097784548963,
+            0.3632520829866625
+          ],
+          "copier_dividends": [
+            0.2778381385584413
+          ],
+          "honest_mean_dividend": 0.3610809307207794,
+          "copier_mean_dividend": 0.2778381385584413,
+          "copier_to_honest": 0.7694622310954743
+        }
+      ],
+      "honest_mean_dividend": 0.34663901814767845,
+      "copier_mean_dividend": 0.30672196370464294,
+      "copier_to_honest": 0.884845466455742
+    },
+    {
+      "mechanism": "bond-penalty",
+      "rounds": [
+        {
+          "tempo": 1,
+          "block": 56,
+          "miner_emissions": [
+            0.6266748429857703,
+            0.29473038711649724,
+            0.07859476989773259
+          ],
+          "honest_dividends": [
+            0.3584873366825063,
+            0.2830253266349874
+          ],
+          "copier_dividends": [
+            0.3584873366825063
+          ],
+          "honest_mean_dividend": 0.32075633165874684,
+          "copier_mean_dividend": 0.3584873366825063,
+          "copier_to_honest": 1.1176313646830878
+        },
+        {
+          "tempo": 2,
+          "block": 74,
+          "miner_emissions": [
+            0.16291414917250832,
+            0.5931772306064275,
+            0.24390862022106433
+          ],
+          "honest_dividends": [
+            0.36567322691366305,
+            0.3403736737391715
+          ],
+          "copier_dividends": [
+            0.2939530993471655
+          ],
+          "honest_mean_dividend": 0.35302345032641724,
+          "copier_mean_dividend": 0.2939530993471655,
+          "copier_to_honest": 0.8326730110290597
+        },
+        {
+          "tempo": 3,
+          "block": 95,
+          "miner_emissions": [
+            0.1963054714632004,
+            0.18185357667633,
+            0.6218409518604696
+          ],
+          "honest_dividends": [
+            0.374246487375699,
+            0.3763924941313998
+          ],
+          "copier_dividends": [
+            0.2493610184929012
+          ],
+          "honest_mean_dividend": 0.3753194907535494,
+          "copier_mean_dividend": 0.2493610184929012,
+          "copier_to_honest": 0.6643966664034566
+        }
+      ],
+      "honest_mean_dividend": 0.3496997575795711,
+      "copier_mean_dividend": 0.30060048484085766,
+      "copier_to_honest": 0.8595959200013419
+    }
+  ]
+}

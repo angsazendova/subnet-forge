@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A reproducible Bittensor incentive sandbox for subnet builders.">
+  <title>Subnet Forge — Incentive Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="shell">
+    <div class="eyebrow"><span class="mark" aria-hidden="true">◆</span> SUBNET FORGE <span class="trail">/ INCENTIVE LAB</span></div>
+    <div class="header-copy">
+      <div><p class="eyebrow accent">BITTENSOR · DEVELOPER TOOLS</p><h1>Can copying <em>pay?</em></h1>
+        <p>Stress-test validator incentives with reproducible simulations and block-pinned localnet evidence.
+          <a href="./demo.mp4">Watch the demo (2:53) →</a></p></div>
+      <span class="badge">◆ &nbsp; LOCAL-FIRST</span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="tabs" aria-label="Experiment source">
+      <button type="button" id="show-sim" aria-pressed="true">Simulator</button>
+      <button type="button" id="show-chain" aria-pressed="false">Localnet capture</button>
+    </div>
+    <section id="simulator" class="layout">
+      <form id="configuration" class="card controls">
+        <p class="eyebrow accent">01 / CONFIGURE</p><h2>Experiment setup</h2>
+        <div id="sliders"></div>
+        <label for="qualities">Miner qualities (0–1)</label>
+        <input id="qualities" name="qualities" type="text" value="0.95, 0.78, 0.61, 0.42, 0.30, 0.15">
+        <button type="submit" class="primary">Run benchmark <span aria-hidden="true">→</span></button>
+        <p id="error" class="error" role="alert"></p>
+      </form>
+      <div class="results">
+        <section class="card"><p class="eyebrow accent">02 / COMPARE</p><h2>Copying payoff</h2>
+          <p class="sub">Mean dividend per validator. Below 1× means copying paid less than honest validation.</p>
+          <div id="sim-metrics" aria-live="polite"></div>
+        </section>
+        <section class="card"><div class="chart-heading"><div><p class="eyebrow accent">03 / INSPECT</p><h2>Reward shares</h2></div>
+          <label>Mechanism <select id="mechanism"><option value="none">No defense</option><option value="commit-reveal">Commit-reveal</option><option value="bond-penalty">Bond penalty</option></select></label></div>
+          <div id="sim-chart"></div>
+        </section>
+      </div>
+    </section>
+    <section id="chain" hidden>
+      <div class="card"><p class="eyebrow accent">LIVE CHAIN / RECORDED LOCALLY</p><h2>Block-pinned proof</h2>
+        <p class="sub">Recorded weights from an isolated Subtensor development chain. Rewards are recomputed by the model, not reported chain payouts.</p>
+        <div id="chain-source" aria-live="polite"></div><div id="chain-metrics"></div>
+        <a href="./fixtures/localnet.json" download>Download capture JSON ↓</a>
+      </div>
+      <section class="card"><h2>Observed weight rows</h2><div id="chain-weights"></div></section>
+      <section class="card"><h2>Baseline replay rewards</h2><div id="chain-chart"></div></section>
+    </section>
+  </main>
+  <footer class="shell">Subnet Forge · Yuma-style model, not runtime parity · No wallet or network needed for simulation</footer>
+</body>
+</html>

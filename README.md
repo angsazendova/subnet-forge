@@ -2,6 +2,8 @@
 
 **Measure whether copying validator weights pays before changing your Bittensor subnet's incentives.** Subnet Forge compares three policies in a seeded experiment and replays reward accounting on real weights from an isolated local Subtensor chain.
 
+[Watch the narrated demo and pitch (2:53)](https://angsazendova.github.io/subnet-forge/demo.mp4), or open [the local video](web/demo.mp4).
+
 ## Quick start
 
 Requires Python 3.10+ for the CLI. The standalone simulation has no runtime dependencies, wallet, or RPC connection.

@@ -44,7 +44,7 @@ export function simulate(cfg, mechanism) {
     return state / 2147483648 - 1;
   };
   const visibility = mechanism === "commit-reveal" ? cfg.delay : 0;
-  const warmup = cfg.delay + cfg.lag, miners = cfg.qualities.length;
+  const warmup = 128, miners = cfg.qualities.length;
   const history = [], rounds = [];
   let bonds = Array.from({length: cfg.honest + cfg.copiers}, () => Array(miners).fill(0));
   for (let t = 0; t < cfg.tempos + warmup; t++) {

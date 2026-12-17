@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from math import isfinite
 
+MAX_LOOKBACK = 128
+
 
 @dataclass(frozen=True)
 class Config:
@@ -103,7 +105,7 @@ def simulate(cfg, mechanism):
     miners = len(cfg.qualities)
     size = cfg.honest + cfg.copiers
     bonds = [[0.0] * miners for _ in range(size)]
-    warmup = cfg.delay + cfg.lag
+    warmup = MAX_LOOKBACK
     for t in range(cfg.tempos + warmup):
         quality = [max(0, q + cfg.volatility * rng.signed()) for q in cfg.qualities]
         honest = [normalize([max(0, q + 0.035 * rng.signed()) for q in quality])

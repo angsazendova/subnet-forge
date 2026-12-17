@@ -32,11 +32,11 @@ The **copier-to-honest ratio** is the mean modeled dividend share per copying va
 
 | Scenario | Honest mean | Copier mean | Copier / honest |
 | --- | ---: | ---: | ---: |
-| No defense | 20.63% | 19.06% | 0.924× |
-| Two-tempo reveal delay | 21.50% | 17.76% | 0.826× |
-| Bond penalty | 21.30% | 18.05% | 0.847× |
+| No defense | 20.91% | 18.64% | 0.891× |
+| Two-tempo reveal delay | 21.78% | 17.33% | 0.796× |
+| Bond penalty | 21.81% | 17.28% | 0.792× |
 
-These are scenario results, not universal guarantees. Low volatility can make stale weights still useful; coincidentally similar rows are not proof of copying. Vary lag, noise, validator composition and miner volatility before drawing conclusions.
+These are scenario results, not universal guarantees. All mechanisms use the same seeded observations and fixed prehistory, so changing reveal delay does not affect the other two baselines. Longer delay does not always reduce copier rewards. Low volatility can make stale weights still useful; coincidentally similar rows are not proof of copying. Vary lag, noise, validator composition and miner volatility before drawing conclusions.
 
 ## Fresh local Subtensor capture
 

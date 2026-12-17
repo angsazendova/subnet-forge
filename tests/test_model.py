@@ -1,5 +1,6 @@
 import csv
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -25,6 +26,14 @@ def test_stale_copying_and_bond_penalty_measured():
     assert len(base["rounds"]) == cfg.tempos
     assert 0 < delayed["copier_to_honest"] < base["copier_to_honest"]
     assert 0 < penalty["copier_to_honest"] < base["copier_to_honest"]
+
+
+def test_reveal_delay_does_not_change_other_mechanisms():
+    cfg = Config()
+    delayed = replace(cfg, delay=6)
+    for mode in ("none", "bond-penalty"):
+        assert simulate(cfg, mode) == simulate(delayed, mode)
+    assert simulate(cfg, "commit-reveal") != simulate(delayed, "commit-reveal")
 
 
 def test_invalid_config():

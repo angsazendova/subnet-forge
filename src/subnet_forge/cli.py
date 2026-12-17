@@ -54,6 +54,12 @@ def main(argv=None):
         cmd.add_argument("--csv", type=Path, help="write per-participant reward shares")
     args = parser.parse_args(argv)
     try:
+        if args.csv:
+            csv_output = args.csv.resolve()
+            if args.command == "replay" and csv_output == args.capture.resolve():
+                raise ValueError("--csv must not overwrite the replay capture")
+            if args.json and csv_output == args.json.resolve():
+                raise ValueError("--csv and --json must use different paths")
         if args.command in ("simulate", "benchmark"):
             config = Config(**{
                 k: (tuple(map(float, args.qualities.split(","))) if args.qualities else Config().qualities)

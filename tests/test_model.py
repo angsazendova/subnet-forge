@@ -51,6 +51,27 @@ def test_cli_exports(tmp_path):
     assert len(rows) == 3 * 3 * 11
 
 
+def test_cli_rejects_csv_alias_of_capture(tmp_path, capsys):
+    capture = tmp_path / "capture.json"
+    original = b"unchanged"
+    capture.write_bytes(original)
+    subdir = tmp_path / "subdir"
+    subdir.mkdir()
+    assert main(["replay", str(capture), "--csv", str(subdir / ".." / capture.name)]) == 1
+    assert "--csv must not overwrite the replay capture" in capsys.readouterr().err
+    assert capture.read_bytes() == original
+
+
+def test_cli_rejects_csv_alias_of_json_output(tmp_path, capsys):
+    output = tmp_path / "report.json"
+    subdir = tmp_path / "subdir"
+    subdir.mkdir()
+    assert main(["benchmark", "--json", str(output),
+                 "--csv", str(subdir / ".." / output.name)]) == 1
+    assert "--csv and --json must use different paths" in capsys.readouterr().err
+    assert not output.exists()
+
+
 def test_replay_known_rows():
     report = replay({
         "miner_uids": [1, 2],

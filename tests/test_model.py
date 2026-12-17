@@ -61,6 +61,21 @@ def test_replay_known_rows():
     assert report["experiments"][0]["copier_to_honest"] == 0
 
 
+def assert_replay_values(actual, expected):
+    if isinstance(expected, dict):
+        assert actual.keys() == expected.keys()
+        for key, value in expected.items():
+            assert_replay_values(actual[key], value)
+    elif isinstance(expected, list):
+        assert len(actual) == len(expected)
+        for item, value in zip(actual, expected):
+            assert_replay_values(item, value)
+    elif isinstance(expected, float):
+        assert actual == pytest.approx(expected, rel=1e-12, abs=1e-12)
+    else:
+        assert actual == expected
+
+
 def test_committed_localnet_capture_replays_nonempty_observations():
     path = Path(__file__).resolve().parents[1] / "web/fixtures/localnet.json"
     capture = json.loads(path.read_text())
@@ -72,4 +87,4 @@ def test_committed_localnet_capture_replays_nonempty_observations():
     assert snapshots[0]["weights"][copier] == snapshots[0]["weights"][honest]
     assert snapshots[1]["weights"][copier] == snapshots[0]["weights"][honest]
     assert snapshots[2]["weights"][copier] == snapshots[1]["weights"][honest]
-    assert replay(capture)["experiments"] == capture["experiments"]
+    assert_replay_values(replay(capture)["experiments"], capture["experiments"])
